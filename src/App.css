@@ -1,0 +1,296 @@
+:root {
+  --primary-color: #111827;
+  --accent-color: #059669;
+  --text-main: #374151;
+  --text-muted: #6b7280;
+  --bg-tag: #f0fdf4;        /* Fondo verde muy claro */
+  --bg-container: #ffffff;
+  --border-color: #f3f4f6;
+}
+
+body {
+  background-color: #f9fafb;
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 20px;
+  line-height: 1.5;
+}
+
+.cv-container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: var(--bg-container);
+  padding: 50px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+.cv-header {
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 20px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.cv-header h1 {
+  margin: 0 0 5px 0;
+  font-size: 2.5rem;
+  color: var(--text-main);
+}
+
+.cv-header h2 {
+  margin: 0 0 15px 0;
+  font-size: 1.3rem;
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 15px;
+  justify-content: center;
+}
+
+.cv-contact a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.cv-summary {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.cv-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+}
+
+.cv-section h3 {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 8px;
+  margin-top: 0;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.cv-section h3::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background-color: var(--accent-color); /* Línea de color acentuado bajo el título */
+}
+
+.cv-item {
+  margin-bottom: 20px;
+}
+
+.cv-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.cv-item h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.cv-date {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.cv-item h5 {
+  margin: 2px 0 8px 0;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.cv-item p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.cv-skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cv-skill-tag {
+  background-color: var(--bg-tag);
+  color: var(--accent-color);
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  border-radius: 20px; /* Bordes completamente redondeados estilo píldora */
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.cv-skill-tag:hover {
+  transform: translateY(-2px); /* Pequeño salto al pasar el mouse */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.cv-contact span {
+  display: inline-flex;
+  align-items: center;
+  background: #f8fafc;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.cv-contact a {
+  color: var(--accent-color);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.cv-contact a:hover {
+  text-decoration: underline;
+}
+
+/*smartphone*/
+@media (max-width: 600px) {
+  .cv-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .cv-container {
+    padding: 20px;
+  }
+}
+
+/* Estilo del botón en la página web */
+.download-btn {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 25px;
+  transition: opacity 0.2s ease;
+}
+
+.download-btn:hover {
+  opacity: 0.9;
+}
+
+/* 📄 CONFIGURACIÓN ESTRICTA PARA UNA SOLA PÁGINA A4 */
+@media print {
+  /* Ocultar elementos web */
+  .download-btn {
+    display: none !important;
+  }
+
+  /* Forzar tamaño de página A4 sin márgenes del navegador */
+  @page {
+    size: A4;
+    margin: 12mm 15mm 12mm 15mm; /* Márgenes internos del PDF */
+  }
+
+  /* Resetear el fondo y eliminar márgenes externos */
+  body {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 13px; /* Reduce ligeramente la tipografía global para que quepa todo */
+    line-height: 1.4;
+  }
+
+  .cv-container {
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  /* Reducir espacios de la cabecera */
+  .cv-header {
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+  }
+
+  .cv-header h1 {
+    font-size: 2rem !important;
+  }
+
+  .cv-header h2 {
+    font-size: 1.1rem !important;
+    margin-bottom: 8px !important;
+  }
+
+  .cv-contact {
+    margin-bottom: 10px;
+    gap: 10px;
+  }
+
+  .cv-contact span {
+    padding: 4px 8px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Ajustar la cuadrícula de dos columnas */
+  .cv-content {
+    display: grid !important;
+    grid-template-columns: 1.8fr 1.2fr !important; /* Mantiene la estructura de dos columnas fija */
+    gap: 25px !important;
+  }
+
+  .cv-section {
+    margin-bottom: 15px;
+  }
+
+  .cv-section h3 {
+    font-size: 0.95rem !important;
+    margin-bottom: 12px !important;
+    padding-bottom: 4px !important;
+  }
+
+  .cv-item {
+    margin-bottom: 12px !important;
+  }
+
+  .cv-item h4 {
+    font-size: 0.95rem !important;
+  }
+
+  .cv-item p {
+    font-size: 0.85rem !important;
+  }
+
+  /* Evitar saltos de página huérfanos dentro de un bloque de texto */
+  .cv-item, .cv-section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Forzar visualización de colores en fondos de tags */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
